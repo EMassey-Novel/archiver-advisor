@@ -183,10 +183,11 @@ Anything added to `scripts/` should stay boring:
 python3 -m unittest discover -s tests -v
 ```
 
-Ten tests cover: packet sections and header counts, filename ordering under
+Twelve tests cover: packet sections and header counts, filename ordering under
 adversarial mtimes, warnings for unindexed sources / missing board / oversized
-entries, read-only behaviour, and entry numbering (including the stale-board
-regression). CI runs them on Python 3.9 and 3.12.
+entries, read-only behaviour, entry numbering (including the stale-board
+regression), and the clip bound at tiny and normal budgets. CI runs them on
+Python 3.9 and 3.12.
 
 ## Honest limits
 
