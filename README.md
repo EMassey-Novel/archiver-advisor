@@ -133,6 +133,12 @@ tests/            smoke tests; each builds a throwaway ledger in a temp dir
 
 ## Quick start
 
+These commands assume Linux or macOS (any POSIX shell with Python 3.9+).
+On Windows, you don't need to translate them by hand: paste this section
+into an AI agent (Hermes Agent Desktop, Claude Code, or similar) and ask
+it to run the equivalent steps — that's the intended path, and it's also
+what the OPERATORS.md note assumes when a cold model touches the ledger.
+
 ```bash
 git clone https://github.com/jc-gh25/archiver-advisor.git
 cd archiver-advisor
