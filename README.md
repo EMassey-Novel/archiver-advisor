@@ -37,9 +37,9 @@ The ledger is a set of file conventions and habits that address all three.
 
 Two model stations and one human:
 
-- **Research station** (a cloud model with web access) proposes and verifies.
+- **Advisor** (a cloud model with web access) proposes and verifies.
   Everything it produces is graded B until checked against a primary source.
-- **Archive station** (a local model with file access) keeps custody: it runs a
+- **Archiver** (a local model with file access) keeps custody: it runs a
   keyword search before any absence claim is written, files entries, and keeps
   the board in sync.
 - **The human** originates and edits, and is the one station that can't be
