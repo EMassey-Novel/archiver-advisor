@@ -27,7 +27,7 @@ The ledger is a set of file conventions and habits that address all three.
 
 ## What this is not
 
-- Not a note-taking app, a scraper, or a service. It's four files and two scripts.
+- Not a note-taking app, a scraper, or a service. It's a few files and two scripts.
 - Not a claim that a model can be trusted. It's a way to make a model's output
   checkable after the fact.
 - Not a substitute for knowing your subject. The grades are only as good as the

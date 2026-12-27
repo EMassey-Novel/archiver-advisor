@@ -78,13 +78,11 @@ Provenance: (who surfaced it, station, exposure, why chosen)
 
 -
 
-## 2.
+## 2. Corpus placement
 
-## 3.
+## 3. Watch
 
-## 4. Watch
-
-## 5.
+## 4. Register note
 """
     if a.dry_run:
         print(f"would create: {path}")

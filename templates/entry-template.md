@@ -1,4 +1,4 @@
-# note — YYYY-MMDDx (entry N)
+# note — YYYY-MM-DDx (entry N)
 
 Provenance: (who surfaced it, which station, exposure, why chosen)
 
@@ -16,5 +16,5 @@ Provenance: (who surfaced it, which station, exposure, why chosen)
 
 ## 4. Register note
 
-(Keep held-theories separate from analysis. No agency-assignment content
+(Keep held theories separate from analysis. Don't state intentions as fact
 unless verified.)

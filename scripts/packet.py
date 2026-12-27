@@ -75,10 +75,12 @@ def clip(s, cap, label):
     if len(s) <= cap:
         return s
     head = int(cap * 0.72)
-    tail = cap - head - 120
+    tail = max(0, cap - head - 120)
     om = len(s) - head - tail
-    return (s[:head].rstrip() + f"\n\n[... {om:,} chars omitted — full text: {label} ...]\n\n"
-            + s[-tail:].lstrip())
+    out = s[:head].rstrip() + f"\n\n[... {om:,} chars omitted — full text: {label} ...]\n\n"
+    if tail:
+        out += s[-tail:].lstrip()
+    return out
 
 
 def entry_key(name, stem):
@@ -205,8 +207,7 @@ def main():
     wb, due, pending = watch_block(w) if w else ("(watch file unavailable)", [], [])
 
     ex = {os.path.basename(x) for x in a.exclude}
-    pool, skipped = log_files(root, a.stem, a.max_entry_bytes,
-                              a.entry_glob and os.path.basename(a.entry_glob))
+    pool, skipped = log_files(root, a.stem, a.max_entry_bytes, a.entry_glob)
     pool = [p for p in pool if os.path.basename(p) not in ex]
     logs = pool[-a.entries:]
     if not logs:

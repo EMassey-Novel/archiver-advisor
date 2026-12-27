@@ -154,5 +154,32 @@ class NewEntryTests(unittest.TestCase):
             self.assertIn("entry number: 10", r.stdout)
 
 
+class ClipTests(unittest.TestCase):
+    """clip() must never return more than ~cap chars, even at tiny budgets."""
+
+    @staticmethod
+    def _clip():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("packet_mod", PACKET)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.clip
+
+    def test_tiny_budget_does_not_flip_slice(self):
+        clip = self._clip()
+        s = "x" * 5000
+        out = clip(s, 44, "BOARD")
+        self.assertLess(len(out), 400)
+        self.assertIn("omitted", out)
+
+    def test_normal_budget_keeps_head_and_tail(self):
+        clip = self._clip()
+        s = "".join(f"{i:05d}" for i in range(2000))  # 10,000 chars
+        out = clip(s, 1000, "BOARD")
+        self.assertLess(len(out), 1300)
+        self.assertTrue(out.startswith("00000"))
+        self.assertTrue(out.rstrip().endswith("01999"))
+
+
 if __name__ == "__main__":
     unittest.main()
