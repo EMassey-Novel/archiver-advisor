@@ -140,7 +140,7 @@ it to run the equivalent steps — that's the intended path, and it's also
 what the OPERATORS.md note assumes when a cold model touches the ledger.
 
 ```bash
-git clone https://github.com/jc-gh25/archiver-advisor.git
+git clone https://github.com/EMassey-Novel/archiver-advisor.git
 cd archiver-advisor
 chmod +x scripts/*.py
 
